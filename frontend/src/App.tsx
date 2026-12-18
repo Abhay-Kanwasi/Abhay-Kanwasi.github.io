@@ -3,6 +3,7 @@ import { ArticlesProvider } from './context/ArticlesContext'
 import Terminal from './components/Terminal'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import StatsStrip from './components/StatsStrip'
 import TechStack from './components/TechStack'
 import Projects from './components/Projects'
 import Experience from './components/Experience'
@@ -23,6 +24,7 @@ export default function App() {
       <Navbar onSwitchToTerminal={() => setMode('terminal')} />
       <main className="overflow-x-hidden">
         <Hero />
+        <StatsStrip />
         <TechStack />
         <Projects />
         <Experience />

@@ -2,13 +2,14 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { experiences, projectGroups } from '../data/content'
 import SectionReveal from './SectionReveal'
+import ImpactLine from './ImpactLine'
 
 const allProjects = projectGroups.flatMap((g) => g.projects)
 
 export default function Experience() {
   const [activeIndex, setActiveIndex] = useState(0)
   const active = experiences[activeIndex]
-  const relatedProjects = allProjects.filter((p) => p.company === active.company)
+  const relatedProjects = allProjects.filter((p) => p.company === active.company && p.role === active.role)
 
   return (
     <section id="experience" className="px-4 py-20 sm:px-6 sm:py-28">
@@ -41,7 +42,7 @@ export default function Experience() {
                 </p>
                 <p className="mt-0.5 truncate text-sm sm:text-xs md:text-sm">{exp.company}</p>
                 <p className="truncate text-[10px] text-slate-600 md:text-xs">
-                  {exp.role.replace('Sr. ', '').replace(' Engineer', ' Eng.')}
+                  {exp.role.replace(' Engineer', ' Eng.')}
                 </p>
               </button>
             ))}
@@ -86,6 +87,18 @@ export default function Experience() {
                       </p>
                     ))}
                   </div>
+                  {active.highlights && (
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {active.highlights.map((h) => (
+                        <span
+                          key={h}
+                          className="rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-xs text-emerald-400"
+                        >
+                          {h}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                   <div className="mt-4 flex flex-wrap gap-2">
                     {active.skills.map((skill) => (
                       <span
@@ -147,6 +160,7 @@ export default function Experience() {
                               </span>
                               <span className="text-slate-500">]</span>
                             </div>
+<ImpactLine impact={project.impact} />
                             {(project.liveLink || project.sourceCode) && (
                               <div className="mt-4 flex flex-wrap gap-4 pl-3 sm:pl-6">
                                 {project.liveLink && (
