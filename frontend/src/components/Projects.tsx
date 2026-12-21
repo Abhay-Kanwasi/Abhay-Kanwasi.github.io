@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { projects } from '../data/content'
 import SectionReveal from './SectionReveal'
+import ImpactLine from './ImpactLine'
 
 const personalProjectGroups = [{
   group: 'Personal Projects',
@@ -9,7 +10,7 @@ const personalProjectGroups = [{
 
 export default function Projects() {
   return (
-    <section id="projects" className="px-4 py-20 sm:px-6 sm:py-28">
+    <section id="projects" className="px-4 py-12 sm:px-6 sm:py-28">
       <div className="mx-auto max-w-5xl">
         <SectionReveal>
           <p className="mb-4 font-mono text-sm text-slate-500">
@@ -76,6 +77,7 @@ export default function Projects() {
                     </span>
                     <span className="text-slate-500">]</span>
                   </div>
+<ImpactLine impact={project.impact} />
 
                   {(project.liveLink || project.sourceCode) && (
                     <div className="mt-4 flex flex-wrap gap-4 pl-3 sm:pl-6">

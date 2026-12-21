@@ -3,6 +3,7 @@ import { ArticlesProvider } from './context/ArticlesContext'
 import Terminal from './components/Terminal'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import StatsStrip from './components/StatsStrip'
 import TechStack from './components/TechStack'
 import Projects from './components/Projects'
 import Experience from './components/Experience'
@@ -19,10 +20,11 @@ export default function App() {
 
   return (
     <ArticlesProvider>
-    <div className="relative min-h-screen overflow-x-hidden">
+    <div className="relative min-h-screen overflow-x-clip">
       <Navbar onSwitchToTerminal={() => setMode('terminal')} />
-      <main className="overflow-x-hidden">
+      <main className="overflow-x-clip">
         <Hero />
+        <StatsStrip />
         <TechStack />
         <Projects />
         <Experience />
