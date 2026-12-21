@@ -20,9 +20,9 @@ export default function App() {
 
   return (
     <ArticlesProvider>
-    <div className="relative min-h-screen overflow-x-hidden">
+    <div className="relative min-h-screen overflow-x-clip">
       <Navbar onSwitchToTerminal={() => setMode('terminal')} />
-      <main className="overflow-x-hidden">
+      <main className="overflow-x-clip">
         <Hero />
         <StatsStrip />
         <TechStack />

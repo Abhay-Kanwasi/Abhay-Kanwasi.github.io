@@ -34,7 +34,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="px-4 py-20 sm:px-6 sm:py-28">
+    <section id="contact" className="px-4 py-12 sm:px-6 sm:py-28">
       <div className="mx-auto max-w-xl">
         <SectionReveal>
           <p className="mb-4 font-mono text-sm text-slate-500">
@@ -99,7 +99,7 @@ export default function Contact() {
                   name="name"
                   value={form.name}
                   onChange={handleChange}
-                  className="w-full rounded border border-slate-700 bg-[#0b0f19]/80 px-3 py-2.5 text-slate-200 placeholder-slate-600 outline-none transition-all duration-200 focus:border-cyan-500/50"
+                  className="w-full rounded border border-slate-700 bg-[#0b0f19]/80 px-3 py-2.5 text-base sm:text-sm text-slate-200 placeholder-slate-600 outline-none transition-all duration-200 focus:border-cyan-500/50"
                   placeholder='"Your name"'
                 />
               </div>
@@ -111,7 +111,7 @@ export default function Contact() {
                   name="email"
                   value={form.email}
                   onChange={handleChange}
-                  className="w-full rounded border border-slate-700 bg-[#0b0f19]/80 px-3 py-2.5 text-slate-200 placeholder-slate-600 outline-none transition-all duration-200 focus:border-cyan-500/50"
+                  className="w-full rounded border border-slate-700 bg-[#0b0f19]/80 px-3 py-2.5 text-base sm:text-sm text-slate-200 placeholder-slate-600 outline-none transition-all duration-200 focus:border-cyan-500/50"
                   placeholder='"your@email.com"'
                 />
               </div>
@@ -123,7 +123,7 @@ export default function Contact() {
                   value={form.message}
                   onChange={handleChange}
                   rows={4}
-                  className="w-full resize-none rounded border border-slate-700 bg-[#0b0f19]/80 px-3 py-2.5 text-slate-200 placeholder-slate-600 outline-none transition-all duration-200 focus:border-cyan-500/50"
+                  className="w-full resize-none rounded border border-slate-700 bg-[#0b0f19]/80 px-3 py-2.5 text-base sm:text-sm text-slate-200 placeholder-slate-600 outline-none transition-all duration-200 focus:border-cyan-500/50"
                   placeholder='"Your message..."'
                 />
               </div>

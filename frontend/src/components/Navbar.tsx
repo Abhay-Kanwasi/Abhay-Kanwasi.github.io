@@ -17,6 +17,14 @@ export default function Navbar({ onSwitchToTerminal }: NavbarProps) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // A smooth anchor scroll gets cancelled while the menu is collapsing, so scroll after it closes
+  const goToSection = (e: React.MouseEvent, href: string) => {
+    e.preventDefault()
+    setMobileOpen(false)
+    window.history.pushState({}, '', href)
+    setTimeout(() => document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' }), 250)
+  }
+
   return (
     <motion.nav
       initial={{ y: -80 }}
@@ -86,7 +94,7 @@ export default function Navbar({ onSwitchToTerminal }: NavbarProps) {
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={(e) => goToSection(e, link.href)}
                   className="rounded px-3 py-2.5 text-slate-500 transition-colors hover:bg-slate-800/70 hover:text-slate-200"
                 >
                   <span className="text-emerald-400">$</span> cd ~/{link.label}

@@ -30,7 +30,7 @@ export const techStack = [
   },
   {
     category: 'devops_&_cloud',
-    items: ['Google Cloud', 'Docker', 'Linux', 'Ubuntu', 'Git', 'Microservices'],
+    items: ['AWS S3', 'AWS Lambda', 'AWS AgentCore', 'Google Cloud', 'Docker', 'Linux', 'Ubuntu', 'Git', 'Microservices'],
   },
   {
     category: 'ai_&_ml',
@@ -208,6 +208,20 @@ export const projectGroups: ProjectGroup[] = [
     group: 'WagerGeeks',
     projects: [
       {
+        className: 'BettingRiskEngine',
+        company: 'WagerGeeks',
+        role: 'Sr. Software Engineer',
+        bullets: [
+          'Architected a real-time fraud detection platform for sportsbook data that screens each new bet and cashout within seconds against a config-driven rules engine, catching copy betting, collusion rings, shared-IP profit and opposite-outcome betting without redeploys.',
+          'Built a case management workflow that consolidates thousands of raw flags into one ranked case per player, with LLM-generated explanations and evidence, analyst confirm/dismiss reviews, and quality sampling to measure rule accuracy.',
+          'Engineered the system to run safely alongside live data through read-only source access, a single-writer lock, and a resumable nightly rebuild that never blocks live scoring.',
+        ],
+        stack: ['Python', 'FastAPI', 'PostgreSQL', 'LLM', 'Docker', 'pytest'],
+        impact: { bets_replayed: '589K', raw_flags: '1.2M', nightly_rebuild: '~42 min' },
+        liveLink: '',
+        sourceCode: '',
+      },
+      {
         className: 'ForecastingAgent',
         company: 'WagerGeeks',
         role: 'Sr. Software Engineer',
@@ -359,5 +373,4 @@ export const impactStats = [
   { value: 3, suffix: '+', label: 'years_experience' },
   { value: companyClassNames.size, suffix: '', label: 'systems_shipped' },
   { value: 2, suffix: '', label: 'devs_mentored' },
-  { value: articles.length, suffix: '', label: 'articles_written' },
 ]

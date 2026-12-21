@@ -18,6 +18,7 @@ export interface MediumArticle {
   link: string
   thumbnail: string
   guid: string
+  categories?: string[]
 }
 
 export async function fetchMediumFeed(): Promise<MediumArticle[]> {

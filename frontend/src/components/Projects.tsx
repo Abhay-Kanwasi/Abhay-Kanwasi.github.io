@@ -10,7 +10,7 @@ const personalProjectGroups = [{
 
 export default function Projects() {
   return (
-    <section id="projects" className="px-4 py-20 sm:px-6 sm:py-28">
+    <section id="projects" className="px-4 py-12 sm:px-6 sm:py-28">
       <div className="mx-auto max-w-5xl">
         <SectionReveal>
           <p className="mb-4 font-mono text-sm text-slate-500">

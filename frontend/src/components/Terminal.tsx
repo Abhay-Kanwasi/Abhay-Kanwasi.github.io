@@ -574,7 +574,7 @@ export default function Terminal({ onSwitchToGui }: { onSwitchToGui: () => void 
   }, [lines])
 
   useEffect(() => {
-    inputRef.current?.focus()
+    if (window.matchMedia('(pointer: fine)').matches) inputRef.current?.focus()
   }, [])
 
   const executeCommand = useCallback(
@@ -704,12 +704,12 @@ export default function Terminal({ onSwitchToGui }: { onSwitchToGui: () => void 
   const quickCmds = ['ls', 'cat about.txt', 'cd projects', 'cd articles', 'whoami', 'help', 'cd ..']
 
   return (
-    <div className={`flex min-h-screen items-center justify-center transition-all duration-300 ${maximized ? 'p-0' : 'p-2 sm:p-6'}`}>
+    <div className={`flex min-h-dvh items-center justify-center transition-all duration-300 ${maximized ? 'p-0' : 'p-2 sm:p-6'}`}>
       <div
         className={`flex w-full max-w-[calc(100vw-0.5rem)] flex-col overflow-hidden bg-[#0d1117] transition-all duration-300 ${
           maximized
-            ? 'h-screen max-w-none rounded-none border-0'
-            : 'h-[95vh] max-w-4xl rounded-lg border border-slate-700/50 shadow-2xl shadow-black/50 sm:h-[85vh] sm:rounded-xl'
+            ? 'h-dvh max-w-none rounded-none border-0'
+            : 'h-[95dvh] max-w-4xl rounded-lg border border-slate-700/50 shadow-2xl shadow-black/50 sm:h-[85dvh] sm:rounded-xl'
         }`}
         onClick={() => inputRef.current?.focus()}
       >
@@ -787,7 +787,7 @@ export default function Terminal({ onSwitchToGui }: { onSwitchToGui: () => void 
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
-                className="min-w-0 flex-1 bg-transparent text-slate-200 caret-cyan-400 outline-none"
+                className="min-w-0 flex-1 bg-transparent text-base sm:text-sm text-slate-200 caret-cyan-400 outline-none"
                 spellCheck={false}
                 autoCapitalize="off"
                 autoComplete="off"

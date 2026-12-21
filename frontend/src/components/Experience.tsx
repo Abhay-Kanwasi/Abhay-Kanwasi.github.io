@@ -12,7 +12,7 @@ export default function Experience() {
   const relatedProjects = allProjects.filter((p) => p.company === active.company && p.role === active.role)
 
   return (
-    <section id="experience" className="px-4 py-20 sm:px-6 sm:py-28">
+    <section id="experience" className="px-4 py-12 sm:px-6 sm:py-28">
       <div className="mx-auto max-w-6xl">
         <SectionReveal>
           <p className="mb-4 font-mono text-sm text-slate-500">
@@ -26,7 +26,7 @@ export default function Experience() {
 
         <div className="flex flex-col gap-4 md:flex-row md:gap-6">
           {/* Left panel — experience list */}
-          <div className="grid gap-2 font-mono text-sm sm:grid-cols-2 md:w-56 md:min-w-[14rem] md:flex md:max-w-[14rem] md:flex-col md:shrink-0">
+          <div className="grid grid-cols-2 gap-2 font-mono text-sm md:w-56 md:min-w-[14rem] md:flex md:max-w-[14rem] md:flex-col md:shrink-0">
             {experiences.map((exp, i) => (
               <button
                 key={i}
